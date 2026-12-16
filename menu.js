@@ -339,19 +339,19 @@ window.MENU = {
 
     /* ───────── 생과일 모찌 · 생과일 ───────── */
     {
-      id: "mochi-fresh-strawberry", category: "mochi", group: "fresh", filling: "redbean", price: 0, color: "#D6455A", label: "딸기",
+      id: "mochi-fresh-strawberry", category: "mochi", group: "fresh", filling: "redbean", price: 4500, color: "#D6455A", label: "딸기",
       image: "images/mochi_fresh_strawberry.webp",
       name: { ko: "생딸기 모찌", en: "Fresh Strawberry Mochi", "zh-CN": "鲜草莓麻糬", "zh-TW": "鮮草莓麻糬", ja: "生いちご大福" },
       desc: { ko: "생딸기를 팥앙금으로 감싼 모찌", en: "Fresh strawberry wrapped in red bean paste", "zh-CN": "红豆沙包裹新鲜草莓", "zh-TW": "紅豆沙包裹新鮮草莓", ja: "生いちごをあんこで包みました" }
     },
     {
-      id: "mochi-fresh-tangerine", category: "mochi", group: "fresh", filling: "redbean", price: 0, color: "#EE8420", label: "통귤",
+      id: "mochi-fresh-tangerine", category: "mochi", group: "fresh", filling: "redbean", price: 4000, color: "#EE8420", label: "통귤",
       image: "images/mochi_fresh_tangerine.webp",
       name: { ko: "통귤 모찌", en: "Whole Tangerine Mochi", "zh-CN": "整颗橘子麻糬", "zh-TW": "整顆橘子麻糬", ja: "まるごとみかん大福" },
       desc: { ko: "귤 한 알을 통째로 팥앙금으로 감싼 모찌", en: "A whole tangerine wrapped in red bean paste", "zh-CN": "红豆沙包裹整颗橘子", "zh-TW": "紅豆沙包裹整顆橘子", ja: "みかんを丸ごとあんこで包みました" }
     },
     {
-      id: "mochi-fresh-shine", category: "mochi", group: "fresh", filling: "redbean", price: 0, color: "#7FA632", label: "샤인머스캣",
+      id: "mochi-fresh-shine", category: "mochi", group: "fresh", filling: "redbean", price: 4500, color: "#7FA632", label: "샤인머스캣",
       image: "images/mochi_fresh_shine.webp",
       name: { ko: "샤인머스캣 모찌", en: "Shine Muscat Mochi", "zh-CN": "阳光玫瑰葡萄麻糬", "zh-TW": "陽光玫瑰葡萄麻糬", ja: "シャインマスカット大福" },
       desc: { ko: "샤인머스캣을 팥앙금으로 감싼 모찌", en: "Shine Muscat grapes wrapped in red bean paste", "zh-CN": "红豆沙包裹阳光玫瑰葡萄", "zh-TW": "紅豆沙包裹陽光玫瑰葡萄", ja: "シャインマスカットをあんこで包みました" }
@@ -359,25 +359,25 @@ window.MENU = {
 
     /* ───────── 생과일 모찌 · 요거트 ───────── */
     {
-      id: "mochi-yogurt-strawberry", category: "mochi", group: "yogurt", filling: "yogurt", price: 0, color: "#E07A8B", label: "딸기",
+      id: "mochi-yogurt-strawberry", category: "mochi", group: "yogurt", filling: "yogurt", price: 6000, color: "#E07A8B", label: "딸기",
       image: "images/mochi_yogurt_strawberry.webp",
       name: { ko: "생딸기 요거트 모찌", en: "Fresh Strawberry Yogurt Mochi", "zh-CN": "鲜草莓酸奶麻糬", "zh-TW": "鮮草莓優格麻糬", ja: "生いちごヨーグルト大福" },
       desc: { ko: "생딸기와 무가당 그릭요거트", en: "Fresh strawberry with unsweetened Greek yogurt", "zh-CN": "鲜草莓搭配无糖希腊酸奶", "zh-TW": "鮮草莓搭配無糖希臘優格", ja: "生いちごと無糖ギリシャヨーグルト" }
     },
     {
-      id: "mochi-yogurt-shine", category: "mochi", group: "yogurt", filling: "yogurt", price: 0, color: "#9BB956", label: "샤인",
+      id: "mochi-yogurt-shine", category: "mochi", group: "yogurt", filling: "yogurt", price: 6000, color: "#9BB956", label: "샤인",
       image: "images/mochi_yogurt_shine.webp",
       name: { ko: "샤인머스캣 요거트 모찌", en: "Shine Muscat Yogurt Mochi", "zh-CN": "阳光玫瑰葡萄酸奶麻糬", "zh-TW": "陽光玫瑰葡萄優格麻糬", ja: "シャインマスカットヨーグルト大福" },
       desc: { ko: "샤인머스캣과 무가당 그릭요거트", en: "Shine Muscat with unsweetened Greek yogurt", "zh-CN": "阳光玫瑰葡萄搭配无糖希腊酸奶", "zh-TW": "陽光玫瑰葡萄搭配無糖希臘優格", ja: "シャインマスカットと無糖ギリシャヨーグルト" }
     },
     {
-      id: "mochi-yogurt-tangerine", category: "mochi", group: "yogurt", filling: "yogurt", price: 0, color: "#F09A45", label: "귤",
+      id: "mochi-yogurt-tangerine", category: "mochi", group: "yogurt", filling: "yogurt", price: 5500, color: "#F09A45", label: "귤",
       image: "images/mochi_yogurt_tangerine.webp",
       name: { ko: "귤 요거트 모찌", en: "Tangerine Yogurt Mochi", "zh-CN": "橘子酸奶麻糬", "zh-TW": "橘子優格麻糬", ja: "みかんヨーグルト大福" },
       desc: { ko: "귤과 무가당 그릭요거트", en: "Tangerine with unsweetened Greek yogurt", "zh-CN": "橘子搭配无糖希腊酸奶", "zh-TW": "橘子搭配無糖希臘優格", ja: "みかんと無糖ギリシャヨーグルト" }
     },
     {
-      id: "mochi-yogurt-blueberry", category: "mochi", group: "yogurt", filling: "yogurt", price: 0, color: "#4E5CA6", label: "블루베리",
+      id: "mochi-yogurt-blueberry", category: "mochi", group: "yogurt", filling: "yogurt", price: 6000, color: "#4E5CA6", label: "블루베리",
       image: "images/mochi_yogurt_blueberry.webp",
       name: { ko: "블루베리 요거트 모찌", en: "Blueberry Yogurt Mochi", "zh-CN": "蓝莓酸奶麻糬", "zh-TW": "藍莓優格麻糬", ja: "ブルーベリーヨーグルト大福" },
       desc: { ko: "블루베리와 무가당 그릭요거트", en: "Blueberry with unsweetened Greek yogurt", "zh-CN": "蓝莓搭配无糖希腊酸奶", "zh-TW": "藍莓搭配無糖希臘優格", ja: "ブルーベリーと無糖ギリシャヨーグルト" }
@@ -385,19 +385,19 @@ window.MENU = {
 
     /* ───────── 생과일 모찌 · 생초코 ───────── */
     {
-      id: "mochi-choco-strawberry", category: "mochi", group: "choco", filling: "choco", price: 0, color: "#7A3B2E", label: "딸기",
+      id: "mochi-choco-strawberry", category: "mochi", group: "choco", filling: "choco", price: 6000, color: "#7A3B2E", label: "딸기",
       image: "images/mochi_choco_strawberry.webp",
       name: { ko: "생초코 딸기 모찌", en: "Chocolate Strawberry Mochi", "zh-CN": "生巧克力草莓麻糬", "zh-TW": "生巧克力草莓麻糬", ja: "生チョコいちご大福" },
       desc: { ko: "딸기와 저당 파베 생초코", en: "Strawberry with low-sugar pavé chocolate", "zh-CN": "草莓搭配低糖生巧克力", "zh-TW": "草莓搭配低糖生巧克力", ja: "いちごと低糖パヴェ生チョコ" }
     },
     {
-      id: "mochi-choco-tangerine", category: "mochi", group: "choco", filling: "choco", price: 0, color: "#6E3A1E", label: "통귤",
+      id: "mochi-choco-tangerine", category: "mochi", group: "choco", filling: "choco", price: 5500, color: "#6E3A1E", label: "통귤",
       image: "images/mochi_choco_tangerine.webp",
       name: { ko: "생초코 통귤 모찌", en: "Chocolate Whole Tangerine Mochi", "zh-CN": "生巧克力整颗橘子麻糬", "zh-TW": "生巧克力整顆橘子麻糬", ja: "生チョコまるごとみかん大福" },
       desc: { ko: "통귤과 저당 파베 생초코", en: "Whole tangerine with low-sugar pavé chocolate", "zh-CN": "整颗橘子搭配低糖生巧克力", "zh-TW": "整顆橘子搭配低糖生巧克力", ja: "まるごとみかんと低糖パヴェ生チョコ" }
     },
     {
-      id: "mochi-choco", category: "mochi", group: "choco", filling: "choco", price: 0, color: "#4A2A1C", label: "생초코",
+      id: "mochi-choco", category: "mochi", group: "choco", filling: "choco", price: 6000, color: "#4A2A1C", label: "생초코",
       image: "images/mochi_choco.webp",
       name: { ko: "생초코 모찌", en: "Fresh Chocolate Mochi", "zh-CN": "生巧克力麻糬", "zh-TW": "生巧克力麻糬", ja: "生チョコ大福" },
       desc: { ko: "저당 파베 생초코를 가득 채운 모찌", en: "Filled with low-sugar pavé chocolate", "zh-CN": "满满的低糖生巧克力", "zh-TW": "滿滿的低糖生巧克力", ja: "低糖パヴェ生チョコがたっぷり" }
