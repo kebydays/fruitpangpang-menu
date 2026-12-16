@@ -94,7 +94,7 @@
   .item:active{transform:scale(.99)}
   .item.sold{opacity:.55}
   .thumb{flex:0 0 100px;width:100px;height:100px;aspect-ratio:1/1;position:relative;padding:8px}
-  .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .thumb img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px}
   .label{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;
     box-shadow:0 0 0 3px var(--cream),0 0 0 4px rgba(0,0,0,.08);position:relative;overflow:hidden}
   .label::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(251,243,226,.55)}
@@ -149,7 +149,7 @@
   .gallery img{-webkit-user-drag:none;pointer-events:none}
   .gallery::-webkit-scrollbar{display:none}
   .gallery .slide{flex:0 0 100%;scroll-snap-align:center;height:230px;padding:0 20px}
-  .gallery .slide img{width:100%;height:100%;object-fit:contain;display:block}
+  .gallery .slide img{width:100%;height:100%;object-fit:contain;display:block;border-radius:16px}
   .dots{display:flex;justify-content:center;gap:7px;margin:0 0 14px}
   .dots button{width:8px;height:8px;border-radius:50%;background:var(--line);padding:0}
   .dots button[aria-current="true"]{background:var(--orange);width:20px;border-radius:4px}

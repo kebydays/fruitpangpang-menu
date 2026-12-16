@@ -88,7 +88,7 @@ window.MENU = {
     /* ───────── K-SNACK ───────── */
     {
       id: "injeolmi", category: "ksnack", price: 5000, base: "rice",
-      image: "images/injeolmi.webp",
+      image: "images/injeolmi_photo.webp", photos: ["images/injeolmi.webp"],
       name: { ko: "구운 인절미", en: "Baked Injeolmi", "zh-CN": "烤黄豆粉米饼", "zh-TW": "烤黃豆粉米餅", ja: "焼きインジョルミ" },
       desc: {
         ko: "콩고물, 한국 쌀과자",
@@ -100,7 +100,7 @@ window.MENU = {
     },
     {
       id: "onion", category: "ksnack", price: 5000, base: "potato",
-      image: "images/onion.webp",
+      image: "images/onion_photo.webp", photos: ["images/onion.webp"],
       name: { ko: "양파", en: "Onion Snack", "zh-CN": "洋葱味零食", "zh-TW": "洋蔥味零食", ja: "オニオンスナック" },
       desc: {
         ko: "풍부한 한국 양파맛, 짭짤한",
@@ -112,7 +112,7 @@ window.MENU = {
     },
     {
       id: "popcorn", category: "ksnack", price: 5000, base: "corn",
-      image: "images/popcorn.webp",
+      image: "images/popcorn_photo.webp", photos: ["images/popcorn.webp"],
       name: { ko: "팝콘 강냉이", en: "Korean Popped Corn", "zh-CN": "韩式爆米花", "zh-TW": "韓式爆米花", ja: "韓国式ポップコーン" },
       desc: {
         ko: "부드러운, 달콤한, 한국식 팝콘",
@@ -124,7 +124,7 @@ window.MENU = {
     },
     {
       id: "artichoke", category: "ksnack", price: 5000, base: "potato",
-      image: "images/artichoke.webp",
+      image: "images/artichoke_photo.webp", photos: ["images/artichoke.webp"],
       name: { ko: "돼지감자 스틱", en: "Jerusalem Artichoke Snack", "zh-CN": "菊芋脆条", "zh-TW": "菊芋脆條", ja: "菊芋スティック" },
       desc: {
         ko: "고소한, 짭짤한, 바삭한 스틱",
@@ -136,7 +136,7 @@ window.MENU = {
     },
     {
       id: "cherry", category: "ksnack", price: 5000, base: "cornstarch",
-      image: "images/cherry.webp",
+      image: "images/cherry_photo.webp", photos: ["images/cherry.webp"],
       name: { ko: "앵두", en: "Nanking Cherry Snack", "zh-CN": "山樱桃味膨化零食", "zh-TW": "山櫻桃味膨化零食", ja: "ユスラウメスナック" },
       desc: {
         ko: "새콤달콤한, 바삭한, 푹신한",
@@ -148,7 +148,7 @@ window.MENU = {
     },
     {
       id: "forsythia", category: "ksnack", price: 5000, base: "cornstarch",
-      image: "images/forsythia.webp",
+      image: "images/forsythia_photo.webp", photos: ["images/forsythia.webp"],
       name: { ko: "개나리", en: "Forsythia Corn Snack", "zh-CN": "连翘玉米脆", "zh-TW": "連翹玉米脆", ja: "レンギョウ コーンスナック" },
       desc: {
         ko: "푹신한, 부드러운, 담백한",
@@ -172,7 +172,7 @@ window.MENU = {
     },
     {
       id: "puffs", category: "ksnack", price: 5000, base: "rice",
-      image: "images/puffs.webp",
+      image: "images/puffs_photo.webp", photos: ["images/puffs.webp"],
       name: { ko: "자색고구마 뻥튀기", en: "Purple Sweet Potato Puffs", "zh-CN": "紫薯爆米饼", "zh-TW": "紫薯爆米餅", ja: "紫芋ポン菓子" },
       desc: {
         ko: "한국식, 바삭한 뻥튀기",
