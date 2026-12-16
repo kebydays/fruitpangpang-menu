@@ -186,7 +186,7 @@ window.MENU = {
     /* ───────── 장인 약과 ───────── */
     {
       id: "yakgwa-artisan", category: "yakgwa", price: 0, color: "#8A5426", label: "장인약과",
-      image: "images/yakgwa_artisan.webp",
+      image: "images/yakgwa_artisan_photo.webp",
       name: { ko: "장인약과", en: "Artisan Yakgwa", "zh-CN": "匠人药果", "zh-TW": "匠人藥果", ja: "職人ヤックァ" },
       desc: {
         ko: "꿀을 머금은 정통 약과",
@@ -198,7 +198,7 @@ window.MENU = {
     },
     {
       id: "yakgwa-triangle", category: "yakgwa", price: 0, color: "#A4652C", label: "세모약과",
-      image: "images/yakgwa_triangle.webp",
+      image: "images/yakgwa_triangle_photo.webp",
       name: { ko: "세모약과", en: "Triangle Yakgwa", "zh-CN": "三角药果", "zh-TW": "三角藥果", ja: "三角ヤックァ" },
       desc: {
         ko: "세모 모양 약과",
