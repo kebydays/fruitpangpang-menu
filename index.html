@@ -144,7 +144,9 @@
   .sheet .big{height:200px;margin:4px auto 16px;max-width:300px}
   .sheet .big .label span{font-size:34px}
   .sheet .big img{width:100%;height:100%;object-fit:contain;display:block}
-  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:4px -20px 8px;-webkit-overflow-scrolling:touch}
+  .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:4px -20px 8px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+  .gallery.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .gallery img{-webkit-user-drag:none;pointer-events:none}
   .gallery::-webkit-scrollbar{display:none}
   .gallery .slide{flex:0 0 100%;scroll-snap-align:center;height:230px;padding:0 20px}
   .gallery .slide img{width:100%;height:100%;object-fit:contain;display:block}
@@ -385,7 +387,7 @@
         (note ? '<small>'+esc(note)+'</small>' : '')+'</div>' : '')+
       (lang!=="ko" ? '<div class="staff"><small>'+esc(ui.staff)+'</small><strong>'+esc(it.name.ko)+'</strong></div>' : '')+
       '<button class="close" id="closeBtn">'+esc(ui.close)+'</button>';
-    var g=$("gallery"); if (g) g.addEventListener("scroll", syncDots, {passive:true});
+    var g=$("gallery"); if (g){ g.addEventListener("scroll", syncDots, {passive:true}); enableDrag(g); }
     sheet.classList.add("open"); bg.classList.add("open"); sheet.setAttribute("aria-hidden","false");
     sheet.scrollTop = 0;
   }
@@ -398,6 +400,29 @@
       '<div class="dots" id="dots">'+pics.map(function(_,i){
         return '<button data-slide="'+i+'" aria-label="'+(i+1)+'" aria-current="'+(i===0)+'"></button>';
       }).join("")+'</div>';
+  }
+  /* 마우스로 끌어서 넘기기 (터치는 브라우저 기본 스와이프 사용) */
+  function enableDrag(g){
+    var down=false, startX=0, startLeft=0, lastX=0, lastT=0, v=0;
+    g.addEventListener("pointerdown", function(e){
+      if (e.pointerType!=="mouse") return;
+      down=true; startX=lastX=e.clientX; startLeft=g.scrollLeft; lastT=Date.now(); v=0;
+      g.classList.add("dragging"); g.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    g.addEventListener("pointermove", function(e){
+      if (!down) return;
+      var now=Date.now(); v=(e.clientX-lastX)/Math.max(1,now-lastT); lastX=e.clientX; lastT=now;
+      g.scrollLeft = startLeft - (e.clientX-startX);
+    });
+    function end(e){
+      if (!down) return; down=false;
+      var w=g.clientWidth, moved=startX-lastX, i=Math.round(startLeft/w);
+      if (Math.abs(moved) > w*0.15 || Math.abs(v) > 0.4) i += (moved>0 || v<-0.4) ? 1 : -1;
+      var n=g.children.length; i=Math.max(0,Math.min(n-1,i));
+      g.classList.remove("dragging");
+      g.scrollTo({left:i*w, behavior:"smooth"});
+    }
+    g.addEventListener("pointerup", end); g.addEventListener("pointercancel", end);
   }
   function syncDots(){
     var g=$("gallery"), d=$("dots"); if(!g||!d) return;
