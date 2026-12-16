@@ -1,7 +1,6 @@
 # 후르츠팡팡 QR 메뉴판
 
 QR을 찍으면 언어를 고르고 메뉴(이름·설명·가격·사진)를 볼 수 있는 모바일 메뉴판입니다.
-GitHub Pages로 무료 운영하며, 메뉴나 가격이 바뀌어도 QR은 다시 뽑지 않고 파일만 고치면 됩니다.
 
 - 주소: https://kebydays.github.io/fruitpangpang-menu/
 - 언어: 한국어 · English · 简体中文 · 繁體中文 · 日本語
