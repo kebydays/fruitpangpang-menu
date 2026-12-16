@@ -87,16 +87,6 @@ window.MENU = {
         vi: "Nhân kẹp giữa hai lá rong biển Hàn Quốc, nướng chứ không chiên",
         id: "Isian di antara dua lembar rumput laut Korea, dipanggang, tidak digoreng",
         th: "ไส้ประกบระหว่างสาหร่ายเกาหลีสองแผ่น อบ ไม่ทอด"
-      },
-      note: {
-        ko: "모든 김스낵은 아몬드·참깨·우유·대두·어류를 취급하는 시설에서 제조됩니다.",
-        en: "All seaweed snacks are made in a facility that handles almonds, sesame, milk, soy and fish.",
-        "zh-CN": "所有海苔脆片均在处理杏仁、芝麻、牛奶、大豆、鱼类的工厂生产。",
-        "zh-TW": "所有海苔脆片均在處理杏仁、芝麻、牛奶、大豆、魚類的工廠生產。",
-        ja: "のりスナックはすべて、アーモンド・ごま・乳・大豆・魚を扱う工場で製造しています。",
-        vi: "Tất cả snack rong biển được sản xuất tại cơ sở có chế biến hạnh nhân, mè, sữa, đậu nành và cá.",
-        id: "Semua camilan rumput laut dibuat di fasilitas yang juga mengolah almond, wijen, susu, kedelai, dan ikan.",
-        th: "ขนมสาหร่ายทุกชนิดผลิตในโรงงานที่มีการแปรรูปอัลมอนด์ งา นม ถั่วเหลือง และปลา"
       }
     },
     {
