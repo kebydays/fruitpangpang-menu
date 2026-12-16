@@ -11,6 +11,9 @@
 <link href="https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css" rel="stylesheet">
 <style>
   /* 카테고리 이름 폰트: 배민 을지로체 (눈누) */
+  /* 생과일 모찌 소분류 제목 폰트: 학교안심 둥근미소체 (눈누) */
+  @font-face{font-family:'SchoolSafetyRoundedSmile';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');font-weight:normal;font-display:swap}
+  @font-face{font-family:'SchoolSafetyRoundedSmile';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');font-weight:700;font-display:swap}
   @font-face{font-family:'Euljiro';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/BMEULJIRO.woff') format('woff');font-weight:normal;font-display:swap}
   :root{
     --bg:#F7EFE3; --paper:#FFFBF4; --ink:#3B2416; --muted:#7D6656;
@@ -79,10 +82,10 @@
   .cat-head p{font-size:13px;color:var(--muted);margin:3px 2px 12px}
   .cat-note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);
     border-radius:10px;padding:8px 10px;margin:-2px 0 12px}
-  h3.group{font-size:14px;font-weight:800;color:var(--orange-ink);margin:16px 2px 8px;
-    display:flex;align-items:center;gap:8px}
-  h3.group::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
-  p.group-desc{font-size:13px;color:var(--muted);margin:-4px 2px 10px 18px}
+  h3.group{font-family:'SchoolSafetyRoundedSmile','NanumSquare',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:20px;font-weight:700;color:var(--orange-ink);margin:20px 2px 6px;display:flex;align-items:center;gap:9px}
+  h3.group::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
+  p.group-desc{font-size:14px;color:var(--muted);margin:0 2px 12px 21px}
 
   /* ── item card ── */
   .item{display:flex;gap:14px;width:100%;text-align:left;background:var(--paper);
