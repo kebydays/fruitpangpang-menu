@@ -35,7 +35,7 @@
   .cats{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
   .cats::-webkit-scrollbar{display:none}
   .cat-chip{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1.5px solid var(--ink);
-    font-family:'Euljiro',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Hiragino Sans",sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Hiragino Sans",system-ui,sans-serif;
     font-size:15px;font-weight:700;font-synthesis:none;white-space:nowrap}
   .cat-chip[aria-current="true"]{background:var(--ink);color:#fff}
   .lang-btn{flex:0 0 auto;display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;
@@ -45,8 +45,12 @@
   /* ── header ── */
   header{padding:20px 0 4px;text-align:center}
   .logo{display:block;width:min(78%,300px);height:auto;margin:0 auto}
-  html[lang="ko"] body, html[lang="en"] body{font-family:'NanumSquare',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
-  html[lang="ko"] .cat-head h2, html[lang="en"] .cat-head h2, html[lang="ko"] .cat-chip, html[lang="en"] .cat-chip{font-family:'Euljiro','NanumSquare',sans-serif}
+  /* 웹폰트(을지로·나눔스퀘어·둥근미소)는 한글·기본 라틴 문자만 있어 한국어·영어·인도네시아어 화면에만 적용.
+     중국어·일본어·베트남어(성조 표기)·태국어는 휴대폰 기본 글꼴 사용 */
+  html[lang="ko"] body, html[lang="en"] body, html[lang="id"] body{font-family:'NanumSquare',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+  html[lang="ko"] .cat-head h2, html[lang="en"] .cat-head h2, html[lang="id"] .cat-head h2,
+  html[lang="ko"] .cat-chip, html[lang="en"] .cat-chip, html[lang="id"] .cat-chip{font-family:'Euljiro','NanumSquare',sans-serif}
+  html[lang="ko"] h3.group, html[lang="en"] h3.group, html[lang="id"] h3.group{font-family:'SchoolSafetyRoundedSmile','NanumSquare',sans-serif}
   .rule{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px;
     font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.16em;color:var(--muted)}
   .rule::before,.rule::after{content:"";height:2px;width:40px;background:var(--orange)}
@@ -76,13 +80,13 @@
 
   /* ── category sections ── */
   section.cat{scroll-margin-top:calc(64px + var(--safe-t));padding-top:22px}
-  .cat-head h2{font-family:'Euljiro',Oswald,"Black Han Sans",sans-serif;font-weight:600;font-synthesis:none;letter-spacing:.02em;font-size:24px;
+  .cat-head h2{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Hiragino Sans",system-ui,sans-serif;font-weight:600;font-synthesis:none;letter-spacing:.02em;font-size:24px;
     display:flex;align-items:center;gap:10px;line-height:1.2}
   .cat-head h2::after{content:"";flex:1;height:2px;background:var(--orange)}
   .cat-head p{font-size:13px;color:var(--muted);margin:3px 2px 12px}
   .cat-note{font-size:12px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);
     border-radius:10px;padding:8px 10px;margin:-2px 0 12px}
-  h3.group{font-family:'SchoolSafetyRoundedSmile','NanumSquare',-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  h3.group{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","PingFang SC","Hiragino Sans",system-ui,sans-serif;
     font-size:20px;font-weight:700;color:var(--orange-ink);margin:20px 2px 6px;display:flex;align-items:center;gap:9px}
   h3.group::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
   p.group-desc{font-size:14px;color:var(--muted);margin:0 2px 12px 21px}
@@ -172,7 +176,7 @@
 <div class="picker" id="picker" hidden>
   <div class="picker-top">
     <img class="logo" src="images/logo.webp" alt="Fruits Pang Pang 후르츠팡팡">
-    <p>Select language · 언어 선택<br>选择语言 · 選擇語言 · 言語を選択</p>
+    <p>Select language · 언어 선택<br>选择语言 · 選擇語言 · 言語を選択<br>Chọn ngôn ngữ · Pilih bahasa · เลือกภาษา</p>
   </div>
   <div class="picker-scroll"><div class="picker-list" id="pickerList"></div></div>
 </div>
@@ -215,9 +219,12 @@
   var LANGS = [
     {code:"ko",    label:"한국어",   en:"Korean",                 html:"ko"},
     {code:"en",    label:"English",  en:"English",                html:"en"},
-    {code:"zh-CN", label:"简体中文", en:"Chinese (Simplified)",   html:"zh-Hans"},
-    {code:"zh-TW", label:"繁體中文", en:"Chinese (Traditional)",  html:"zh-Hant"},
-    {code:"ja",    label:"日本語",   en:"Japanese",               html:"ja"}
+    {code:"zh-CN", label:"简体中文", en:"Chinese (Simplified)",   html:"zh-Hans", short:"简体"},
+    {code:"zh-TW", label:"繁體中文", en:"Chinese (Traditional)",  html:"zh-Hant", short:"繁體"},
+    {code:"ja",    label:"日本語",   en:"Japanese",               html:"ja"},
+    {code:"vi",    label:"Tiếng Việt", en:"Vietnamese",           html:"vi"},
+    {code:"id",    label:"Bahasa Indonesia", en:"Indonesian",     html:"id", short:"Indonesia"},
+    {code:"th",    label:"ภาษาไทย",  en:"Thai",                   html:"th", short:"ไทย"}
   ];
   var UI = {
     ko:{sub:"메뉴", hint:"메뉴를 누르면 자세히 볼 수 있어요.", ask:"가격은 카운터에 문의", out:"품절", hand:"매장 직접 제조",
@@ -244,7 +251,22 @@
         staff:"この画面をスタッフにお見せください", close:"閉じる", updated:"更新", allergy:"アレルゲン",
         base:{rice:"米ベース", potato:"じゃがいもでん粉ベース", corn:"コーンベース", cornstarch:"コーンスターチベース"},
         fill:{"redbean":"あんこ","yogurt":"ギリシャヨーグルト","choco":"生チョコ"},
-        al:{sesame:"ごま", almond:"アーモンド", milk:"乳", soy:"大豆", fish:"魚（いりこ）"}}
+        al:{sesame:"ごま", almond:"アーモンド", milk:"乳", soy:"大豆", fish:"魚（いりこ）"}},
+    vi:{sub:"Thực đơn", hint:"Chạm vào món để xem chi tiết.", ask:"Hỏi giá tại quầy", out:"Hết hàng", hand:"Làm tại cửa hàng",
+        staff:"Vui lòng đưa màn hình này cho nhân viên", close:"Đóng", updated:"Cập nhật", allergy:"Chất gây dị ứng",
+        base:{rice:"Làm từ gạo", potato:"Làm từ tinh bột khoai tây", corn:"Làm từ ngô", cornstarch:"Làm từ tinh bột ngô"},
+        fill:{"redbean":"Nhân đậu đỏ","yogurt":"Sữa chua Hy Lạp","choco":"Sô-cô-la tươi"},
+        al:{sesame:"Mè", almond:"Hạnh nhân", milk:"Sữa", soy:"Đậu nành", fish:"Cá (cá cơm)"}},
+    id:{sub:"Menu", hint:"Ketuk menu untuk melihat detail.", ask:"Tanyakan harga di kasir", out:"Habis", hand:"Dibuat di toko",
+        staff:"Tunjukkan layar ini kepada staf kami", close:"Tutup", updated:"Diperbarui", allergy:"Alergen",
+        base:{rice:"Berbahan beras", potato:"Berbahan pati kentang", corn:"Berbahan jagung", cornstarch:"Berbahan pati jagung"},
+        fill:{"redbean":"Pasta kacang merah","yogurt":"Yogurt Yunani","choco":"Cokelat segar"},
+        al:{sesame:"Wijen", almond:"Almond", milk:"Susu", soy:"Kedelai", fish:"Ikan (teri)"}},
+    th:{sub:"เมนู", hint:"แตะที่เมนูเพื่อดูรายละเอียด", ask:"สอบถามราคาที่เคาน์เตอร์", out:"หมด", hand:"ทำที่ร้าน",
+        staff:"กรุณาแสดงหน้าจอนี้ให้พนักงาน", close:"ปิด", updated:"อัปเดต", allergy:"สารก่อภูมิแพ้",
+        base:{rice:"ทำจากข้าว", potato:"ทำจากแป้งมันฝรั่ง", corn:"ทำจากข้าวโพด", cornstarch:"ทำจากแป้งข้าวโพด"},
+        fill:{"redbean":"ถั่วแดงกวน","yogurt":"กรีกโยเกิร์ต","choco":"ช็อกโกแลตสด"},
+        al:{sesame:"งา", almond:"อัลมอนด์", milk:"นม", soy:"ถั่วเหลือง", fish:"ปลา (แอนโชวี)"}}
   };
   var M = window.MENU || {items:[],categories:[]};
   var lang = null;
@@ -259,6 +281,7 @@
       if (/^zh-(tw|hk|mo)|hant/.test(t)) { if (valid("zh-TW")) return "zh-TW"; }
       if (t.indexOf("zh")===0 && valid("zh-CN")) return "zh-CN";
       var base = t.split("-")[0];
+      if ((base==="ms" || base==="in") && valid("id")) return "id";
       for (var j=0;j<LANGS.length;j++) if (LANGS[j].code.toLowerCase()===t || LANGS[j].code.toLowerCase()===base) return LANGS[j].code;
     }
     return "en";
@@ -290,7 +313,7 @@
       '<div class="thumb">'+thumbHTML(it,false)+'</div>'+
       '<div class="info">'+
         '<div class="name">'+esc(T(it.name))+'</div>'+
-        (lang!=="ko" ? '<div class="ko-sub">'+esc(it.name.ko)+'</div>' : '')+
+        (lang!=="ko" ? '<div class="ko-sub" translate="no" lang="ko">'+esc(it.name.ko)+'</div>' : '')+
         (d ? '<div class="desc">'+esc(d)+'</div>' : '')+
         metaHTML(it, ui)+
       '</div>'+
@@ -301,7 +324,7 @@
   function render(){
     var ui = UI[lang];
     document.documentElement.lang = langOf(lang).html;
-    $("langLabel").textContent = langOf(lang).label;
+    $("langLabel").textContent = langOf(lang).short || langOf(lang).label;
     var n = T(M.notice); $("notice").hidden = !n; $("notice").textContent = n;
 
     var items = (M.items||[]).filter(function(it){ return !it.hidden; });
@@ -385,7 +408,7 @@
       (d ? '<div class="detail">'+esc(d)+'</div>' : '')+
       ((al.length || note) ? '<div class="allergy">'+(al.length ? '<b>'+esc(ui.allergy)+'</b> · '+esc(al.join(", ")) : '')+
         (note ? '<small>'+esc(note)+'</small>' : '')+'</div>' : '')+
-      (lang!=="ko" ? '<div class="staff"><small>'+esc(ui.staff)+'</small><strong>'+esc(it.name.ko)+'</strong></div>' : '')+
+      (lang!=="ko" ? '<div class="staff"><small>'+esc(ui.staff)+'</small><strong translate="no" lang="ko">'+esc(it.name.ko)+'</strong></div>' : '')+
       '<button class="close" id="closeBtn">'+esc(ui.close)+'</button>';
     var g=$("gallery"); if (g){ g.addEventListener("scroll", syncDots, {passive:true}); enableDrag(g); }
     sheet.classList.add("open"); bg.classList.add("open"); sheet.setAttribute("aria-hidden","false");
