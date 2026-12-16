@@ -50,7 +50,27 @@
 
   .notice{margin:14px 0 0;padding:12px 14px;background:var(--paper);border:1px solid var(--line);
     border-radius:12px;font-size:14px;white-space:pre-line}
-  .hint{margin:12px 2px 0;font-size:13px;color:var(--muted);text-align:center}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 0}
+  .hint{font-size:13px;color:var(--muted)}
+  .view-toggle{flex:0 0 auto;display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper)}
+  .view-toggle button{display:flex;align-items:center;justify-content:center;width:40px;height:32px}
+  .view-toggle button svg{width:18px;height:18px}
+  .view-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  /* ── grid view (기본) ── */
+  .view-grid .items{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .view-grid .item{flex-direction:column;align-items:stretch;gap:8px;margin:0;padding:10px 10px 12px;height:100%;
+    border-left:1px solid var(--line);border-top:4px solid var(--orange)}
+  .view-grid .thumb{flex:none;width:100%;height:112px}
+  .view-grid .info{display:flex;flex-direction:column;flex:1}
+  .view-grid .name{font-size:15px}
+  .view-grid .ko-sub{font-size:12px}
+  .view-grid .desc{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .view-grid .meta{margin-top:auto;padding-top:8px;gap:4px}
+  .view-grid .tag{font-size:10.5px;padding:2px 7px}
+  .view-grid .price{font-size:16px;width:100%;text-align:right;margin-top:2px}
+  .view-grid .meta .tag + .price, .view-grid .meta .price:first-child{margin-left:0}
+  .view-grid .label span{font-size:20px!important}
 
   /* ── category sections ── */
   section.cat{scroll-margin-top:calc(64px + var(--safe-t));padding-top:22px}
@@ -169,8 +189,14 @@
     <div class="rule" id="subtitle">MENU</div>
   </header>
   <div class="notice" id="notice" hidden></div>
-  <p class="hint" id="hint"></p>
-  <main id="menu"></main>
+  <div class="toolbar">
+    <p class="hint" id="hint"></p>
+    <div class="view-toggle" role="group" aria-label="View">
+      <button data-view="grid" aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button>
+      <button data-view="list" aria-label="List" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <main id="menu" class="view-grid"></main>
   <footer id="footer"></footer>
 </div>
 
@@ -291,10 +317,10 @@
       if (cat.groups && cat.groups.length){
         body = cat.groups.map(function(g){
           var gl = list.filter(function(it){ return it.group===g.id; });
-          return gl.length ? '<h3 class="group">'+esc(T(g.name))+'</h3>' + (T(g.desc) ? '<p class="group-desc">'+esc(T(g.desc))+'</p>' : '') + gl.map(function(it){return cardHTML(it,ui);}).join("") : "";
-        }).join("") + list.filter(function(it){ return !it.group; }).map(function(it){return cardHTML(it,ui);}).join("");
+          return gl.length ? '<h3 class="group">'+esc(T(g.name))+'</h3>' + (T(g.desc) ? '<p class="group-desc">'+esc(T(g.desc))+'</p>' : '') + '<div class="items">'+gl.map(function(it){return cardHTML(it,ui);}).join("")+'</div>' : "";
+        }).join("") + (function(r){ return r.length ? '<div class="items">'+r.map(function(it){return cardHTML(it,ui);}).join("")+'</div>' : ''; })(list.filter(function(it){ return !it.group; }));
       } else {
-        body = list.map(function(it){return cardHTML(it,ui);}).join("");
+        body = '<div class="items">'+list.map(function(it){return cardHTML(it,ui);}).join("")+'</div>';
       }
       var sub = T(cat.sub), note = T(cat.note);
       return '<section class="cat" id="cat-'+esc(cat.id)+'">'+
@@ -386,6 +412,9 @@
     var b = e.target.closest("[data-lang]");
     if (b){ setLang(b.getAttribute("data-lang")); closePicker(); window.scrollTo(0,0); return; }
     if (e.target.closest("#langBtn")){ openPicker(); return; }
+    var v = e.target.closest("[data-view]");
+    if (v){ var mode=v.getAttribute("data-view"); $("menu").className = "view-"+mode;
+      document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-pressed", x===v); }); return; }
     var c = e.target.closest("[data-cat]");
     if (c){ var s = $("cat-"+c.getAttribute("data-cat")); if (s) s.scrollIntoView({behavior:"smooth"}); setActive(c.getAttribute("data-cat")); return; }
     var dot = e.target.closest("[data-slide]"); if (dot){ var gg=$("gallery"); gg.scrollTo({left: gg.clientWidth*Number(dot.getAttribute("data-slide")), behavior:"smooth"}); return; }
