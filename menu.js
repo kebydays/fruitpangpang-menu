@@ -327,7 +327,7 @@ window.MENU = {
       }
     },
     {
-      id: "chammatcorn", category: "ksnack", price: 5000, base: "cornstarch", image: "images/chammatcorn.webp",
+      id: "chammatcorn", category: "ksnack", price: 5000, base: "cornstarch", image: "images/chammatcorn_photo.webp", photos: ["images/chammatcorn.webp"],
       name: {
         ko: "참맛콘",
         en: "Choco Caramel Corn",
